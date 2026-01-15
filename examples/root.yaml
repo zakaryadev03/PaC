@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nonroot-test-pod
+  labels:
+    app: nonroot-test
+spec:
+  restartPolicy: Always
+  securityContext:
+    runAsUser: 1000        # numeric non-root user
+    runAsNonRoot: true
+    fsGroup: 2000
+  containers:
+    - name: tester
+      image: busybox:1.35
+      command: ["sleep", "3600"]
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
